@@ -320,14 +320,14 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,6.2vw,104px);
 // ── Edit links, games and socials here ──────────────────────────────
 const LINKS = {
   steamDev:   'https://store.steampowered.com/developer/shabashgames',
-  bookbinder: '#',                      // TODO: Bookbinder Steam page (not live yet) — until then links go to steamDev
+  bookbinder: 'https://store.steampowered.com/app/4945450/',
   hello:      'hello@shabash.games',
   press:      'press@shabash.games'
 };
 const GAMES = [
   { no:'01', short:'Bookbinder', title:'Bookbinder', caption:'Chapter one, in which a book gets fixed.',
     tagline:'A game about restoring old books.', status:'In development',
-    ctaWord:'Wishlist', ctaSub:'on Steam ↗', url:LINKS.bookbinder, art:'Bookbinder · Steam capsule 16:9' /* , image:'/img/bookbinder.jpg' */ },
+    ctaWord:'Wishlist', ctaSub:'on Steam ↗', url:LINKS.bookbinder, art:'Bookbinder · Steam capsule 16:9', image:'img/bookbinder.jpg' },
   { no:'02', short:'???', title:'Something else is brewing…', caption:'Meanwhile, in another pot…',
     tagline:'No name yet. Follow us on Steam and you’ll hear about it first.', status:'Brewing',
     ctaWord:'Follow', ctaSub:'us on Steam ↗', url:LINKS.steamDev, art:'Teaser art 16:9', mystery:true }
