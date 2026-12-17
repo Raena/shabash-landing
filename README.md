@@ -15,6 +15,7 @@ games and social tabs. Adding a game or a social network only needs a new entry 
 
 - **Bookbinder Steam page:** set `LINKS.bookbinder`. While it's `'#'`, the Wishlist button falls back to the developer page.
 - **Real capsule art:** put the image in `docs/img/` and add `image:'img/bookbinder.jpg'` to that game's entry.
+- **Looping video over the art:** add `video:'img/bookbinder.mp4'` as well (short, no sound, H.264). The image shows while it loads and for visitors who prefer reduced motion.
 
 ## Local preview
 ```
