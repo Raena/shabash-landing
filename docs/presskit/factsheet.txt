@@ -5,7 +5,7 @@ Title:      Bookbinder
 Developer:  shabash (https://shabash.games)
 Publisher:  shabash
 Release:    Coming soon
-Platform:   Windows PC, on Steam — https://store.steampowered.com/app/4945450/
+Platform:   Windows PC, on Steam — https://store.steampowered.com/app/4945450/?utm_source=press&utm_medium=factsheet&utm_campaign=presskit
 Price:      To be announced
 Genre:      Cozy crafting, hobby sim, first person
 Players:    Single-player
