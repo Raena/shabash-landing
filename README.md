@@ -17,6 +17,12 @@ games and social tabs. Adding a game or a social network only needs a new entry 
 - **Real capsule art:** put the image in `docs/img/` and add `image:'img/bookbinder.jpg'` to that game's entry.
 - **Looping video over the art:** add `video:'img/bookbinder.mp4'` as well (short, no sound, H.264). The image shows while it loads and for visitors who prefer reduced motion.
 
+## Press kit
+`docs/presskit/` is the Bookbinder press kit, served at `/presskit/`. The lists at the bottom of its `index.html`
+(`SHOTS`, `CLIPS`, `LOGOS`, `ART`) drive the page. The assets come from the game repo
+(`.checks/steam-page/`: `shots/final-en-v4/plain`, `keyart/final5-pastel-dark`, `keyart/logo3`) and the store page's clips.
+`bookbinder-presskit.zip` bundles all of them plus `factsheet.txt`; rebuild it when an asset changes and update the size on the button.
+
 ## Local preview
 ```
 cd docs
