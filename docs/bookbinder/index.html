@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookbinder — a cozy game about restoring old books · shabash</title>
+<meta name="description" content="Bookbinder is a cozy first-person game about restoring old books by shabash. Gather the pages, clean and mend them, bind them by hand and design your own cover. Coming to Steam on PC. Wishlist now.">
+<link rel="canonical" href="https://shabash.games/bookbinder/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shabash.games/bookbinder/">
+<meta property="og:title" content="Bookbinder — a cozy game about restoring old books">
+<meta property="og:description" content="A cozy workshop where old books get a second life. Gather, sort, clean, mend and bind them by hand. Coming to Steam.">
+<meta property="og:image" content="https://shabash.games/presskit/art/bookbinder-main-capsule.png">
+<meta property="og:image:width" content="1232">
+<meta property="og:image:height" content="706">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@shabashgames">
+<meta name="theme-color" content="#15131c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315131c'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23ff8a3d'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' text-anchor='middle' fill='%2315131c'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/DelaGothicOne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "@id": "https://shabash.games/bookbinder/#game",
+  "name": "Bookbinder",
+  "alternateName": "Bookbinder by shabash",
+  "url": "https://shabash.games/bookbinder/",
+  "description": "Bookbinder is a cozy first-person game about restoring old books. Gather their scattered pages, put them in order, clean and mend them, and bind them by hand in a book press. Design a cover of your own, fill your shelves, and even bind your own stories.",
+  "image": "https://shabash.games/presskit/art/bookbinder-main-capsule.png",
+  "genre": [
+   "Cozy game",
+   "Simulation",
+   "Crafting",
+   "Hobby sim"
+  ],
+  "keywords": "cozy game, book restoration, bookbinding, book repair, relaxing, first person, crafting",
+  "gamePlatform": "PC (Windows)",
+  "operatingSystem": "Windows",
+  "applicationCategory": "Game",
+  "playMode": "SinglePlayer",
+  "inLanguage": [
+   "en",
+   "fr",
+   "de",
+   "it",
+   "es",
+   "es-419",
+   "pt-BR",
+   "pl",
+   "ru",
+   "ja",
+   "ko",
+   "zh-Hans",
+   "zh-Hant"
+  ],
+  "author": {
+   "@id": "https://shabash.games/#org"
+  },
+  "publisher": {
+   "@id": "https://shabash.games/#org"
+  },
+  "trailer": {
+   "@type": "VideoObject",
+   "name": "Bookbinder: gather, sort, clean, mend, bind",
+   "description": "Gameplay clip from Bookbinder showing the five steps of restoring a book.",
+   "contentUrl": "https://shabash.games/presskit/clips/bookbinder-five-steps.mp4",
+   "thumbnailUrl": "https://shabash.games/presskit/clips/posters/bookbinder-five-steps.jpg",
+   "uploadDate": "2026-12-18"
+  },
+  "screenshot": [
+   "https://shabash.games/presskit/shots/01-study.png",
+   "https://shabash.games/presskit/shots/02-cleaning-comic.png",
+   "https://shabash.games/presskit/shots/03-mending.png",
+   "https://shabash.games/presskit/shots/04-sort.png",
+   "https://shabash.games/presskit/shots/05-design-your-cover.png",
+   "https://shabash.games/presskit/shots/06-book-presented.png",
+   "https://shabash.games/presskit/shots/07-your-own-texts.png",
+   "https://shabash.games/presskit/shots/08-shelves.png"
+  ],
+  "sameAs": [
+   "https://store.steampowered.com/app/4945450/"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://shabash.games/#org",
+  "name": "shabash",
+  "url": "https://shabash.games/"
+ }
+]
+</script>
+<style>
+@font-face{font-family:'Dela Gothic One';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/DelaGothicOne-latin.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/HankenGrotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/Newsreader-latin.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400 500;font-display:swap;src:url(../fonts/Newsreader-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/JetBrainsMono-latin.woff2) format('woff2')}
+
+:root{
+  --ink:#15131c;--deep:#0a0910;--pumpkin:#ff8a3d;--paper:#f1e6d2;--lpaper:#fbf4e6;--inactive:#2a2633;--rule:rgba(241,230,210,.3);
+  --gap:clamp(10px,1.2vw,16px);
+  --display:'Dela Gothic One',sans-serif;--ui:'Hanken Grotesk',sans-serif;--serif:'Newsreader',serif;--mono:'JetBrains Mono',monospace;
+  --para:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  --q1:polygon(0 4%,100% 0,98.5% 100%,1% 94%);--q2:polygon(1% 0,100% 7%,99% 96%,0 100%);
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(rgba(21,19,28,.05) 1px,transparent 1.3px),radial-gradient(rgba(21,19,28,.035) 1px,transparent 1.3px);background-size:5px 5px,9px 9px;background-position:0 0,3px 4px;color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+img,video{display:block;max-width:100%}
+
+.page{max-width:1440px;margin:0 auto;padding:0 clamp(10px,1.6vw,22px) 22px;display:flex;flex-direction:column;gap:calc(var(--gap) * 2)}
+
+/* Header */
+.site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding:20px 4px 0}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border:2px dashed var(--ink);transform:rotate(-6deg)}
+.brand-word{font-family:var(--display);font-size:30px;letter-spacing:-.02em;line-height:1}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}
+.nav .nav-steam{background:var(--ink);color:var(--paper);padding:0 20px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+/* Shared bits */
+.chapter{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--pumpkin)}
+.on-paper .chapter{color:#b85a1c}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.03em;line-height:1}
+.misreg{text-shadow:3px 2px 0 var(--pumpkin)}
+.pk{color:var(--pumpkin)}
+.narr{--r:0deg;--q:var(--q1);--sh:var(--pumpkin);display:inline-block;transform:rotate(var(--r));filter:drop-shadow(4px 4px 0 var(--sh));font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(15px,1.3vw,17px)}
+.narr>span{display:block;background:var(--ink);padding:3px;clip-path:var(--q)}
+.narr>span>span{display:block;background:var(--lpaper);color:var(--ink);padding:5px 16px 6px;clip-path:var(--q)}
+.narr.q2{--q:var(--q2)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(18px,2vw,28px)}
+.sec-head>div{display:flex;flex-direction:column;gap:6px}
+.btn{font:700 13px/1 var(--ui);text-transform:uppercase;letter-spacing:.07em;min-height:46px;display:inline-flex;align-items:center;gap:8px;padding:0 24px;clip-path:var(--para);text-decoration:none;background:var(--ink);color:var(--paper)}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.btn.hot{background:var(--pumpkin);color:var(--ink)}
+.btn:focus-visible{background:var(--pumpkin);color:var(--ink);outline:none}
+.btn small{font:400 12px/1 var(--mono);letter-spacing:0;text-transform:none;opacity:.75}
+.dl{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-decoration:underline;text-underline-offset:3px}
+
+/* Panels */
+.panel{position:relative;padding:clamp(34px,4vw,60px) clamp(20px,4vw,64px)}
+.panel.ink{background:var(--ink);color:var(--paper);clip-path:polygon(0 14px,100% 0,calc(100% - 18px) 100%,0 calc(100% - 16px))}
+.panel.plate{background:var(--lpaper);clip-path:polygon(0 10px,100% 0,99% 100%,1% calc(100% - 8px))}
+.panel.orange{background:var(--pumpkin);clip-path:polygon(14px 0,100% 16px,calc(100% - 12px) 100%,0 100%)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px)}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,6vw,96px);line-height:.95;letter-spacing:-.03em}
+.lede{font-family:var(--serif);font-size:clamp(19px,1.7vw,23px);line-height:1.4;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:14px 0 16px;max-width:560px;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.frame{filter:drop-shadow(7px 7px 0 var(--deep))}
+.frame>span{display:block;background:var(--paper);padding:3px;clip-path:polygon(2% 0,100% 3%,98% 100%,0 96%)}
+.frame img{clip-path:polygon(2% 0,100% 3%,98% 100%,0 96%);width:100%;height:auto}
+.hero-wrap{position:relative;margin-top:14px}
+.hero-wrap>.narr{position:absolute;left:clamp(12px,2vw,28px);top:-12px;z-index:2}
+
+/* Facts + description */
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--gap);align-items:start}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:0;border-top:3px solid var(--ink)}
+.facts dt,.facts dd{padding:11px 0 12px;border-bottom:2px solid rgba(21,19,28,.18)}
+.facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding-right:18px;padding-top:14px;text-transform:uppercase}
+.facts dd{font-size:16px;line-height:1.45}
+.facts dd a{text-underline-offset:3px}
+.desc{display:flex;flex-direction:column;gap:18px;font-family:var(--serif);font-size:clamp(18px,1.4vw,20px);line-height:1.5}
+.desc h3{font-family:var(--display);font-weight:400;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;line-height:1.1;color:var(--pumpkin);margin-top:8px}
+.desc .short{font-style:italic;font-size:clamp(20px,1.7vw,24px);border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:12px 0 14px}
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps b{font-family:var(--ui);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.82em;color:var(--pumpkin);margin-right:6px}
+.copy-note{font-family:var(--mono);font-size:12px;opacity:.7}
+
+/* Media grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,26px)}
+.card{display:flex;flex-direction:column;gap:10px;margin:0}
+.card figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-family:var(--serif);font-style:italic;font-size:16px}
+.thumb{display:block;filter:drop-shadow(5px 5px 0 var(--deep))}
+.thumb>span{display:block;background:var(--paper);padding:3px;clip-path:polygon(1.5% 0,100% 2%,98.5% 100%,0 97%)}
+.thumb img,.thumb video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--inactive);clip-path:polygon(1.5% 0,100% 2%,98.5% 100%,0 97%)}
+.thumb:focus-visible>span{background:var(--pumpkin)}
+.ink .card figcaption{color:var(--paper)}
+
+/* Logos */
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,26px)}
+.swatch{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;padding:9%;clip-path:polygon(1.5% 0,100% 2%,98.5% 100%,0 97%)}
+.swatch.red{background:radial-gradient(circle at 50% 40%,#5a1414,#2e0a0c)}
+.swatch.green{background:radial-gradient(circle at 50% 40%,#1c3b26,#0d1f14)}
+.swatch.dark{background:var(--ink)}
+.swatch{position:relative}
+.swatch img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
+.art-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,26px);margin-top:clamp(22px,2.4vw,34px)}
+.art-row .thumb img{aspect-ratio:4/3;object-fit:contain;background:var(--ink)}
+
+/* About + contact */
+.about-text{font-family:var(--serif);font-size:clamp(20px,1.9vw,26px);line-height:1.38;text-wrap:pretty;max-width:640px}
+.about-text i{color:var(--pumpkin)}
+.mails{display:flex;flex-direction:column;border-top:3px solid var(--ink);margin-top:18px}
+.mail{display:flex;flex-direction:column;gap:5px;padding:13px 0 15px;border-bottom:3px solid var(--ink);text-decoration:none}
+.mail-label{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.mail-addr{font-family:var(--display);font-size:clamp(18px,2vw,28px);letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.usage{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.45;margin-top:16px}
+
+.site-footer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 4px 8px;text-align:center}
+.site-footer .narr{--sh:var(--ink);font-size:19px}
+.foot-line{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-family:var(--serif);font-style:italic;font-size:15px}
+.foot-line a{text-decoration:none}
+
+.faq{display:flex;flex-direction:column;border-top:3px solid var(--ink)}
+.faq div{padding:14px 0 16px;border-bottom:2px solid rgba(21,19,28,.18)}
+.faq dt{font-family:var(--display);font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.faq dd{margin:0;font-family:var(--serif);font-size:clamp(17px,1.3vw,19px);line-height:1.5}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:899px){.hero,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="site-header">
+  <a href="../" class="brand" aria-label="shabash home"><span class="brand-mark"></span><span class="brand-word" aria-hidden="true">shabash</span></a>
+  <nav class="nav" aria-label="Bookbinder">
+    <a href="#about">About</a><a href="#screenshots">Screenshots</a><a href="#faq">FAQ</a><a href="../presskit/">Press kit</a><a class="nav-steam" href="https://store.steampowered.com/app/4945450/?utm_source=shabash.games&amp;utm_medium=gamepage&amp;utm_campaign=bookbinder" target="_blank" rel="noopener">Steam ↗</a>
+  </nav>
+</header>
+
+<main style="display:flex;flex-direction:column;gap:calc(var(--gap) * 2.4)">
+
+<div class="hero-wrap">
+<div class="narr" style="--r:-2deg"><span><span>Chapter one, in which a book gets fixed.</span></span></div>
+<section class="panel ink hero" aria-labelledby="title">
+  <div class="hero-text">
+    <span class="chapter">✦ A GAME BY SHABASH · COMING TO STEAM</span>
+    <h1 id="title"><span class="misreg">Book</span><span class="pk">binder</span></h1>
+    <p class="lede">A cozy game about restoring old books. Gather their scattered pages, put them in order, clean and mend them, and bind them by hand. Give the book a design all your own, then sit back and enjoy the read.</p>
+    <div class="ctas">
+      <a class="btn hot" href="https://store.steampowered.com/app/4945450/?utm_source=shabash.games&amp;utm_medium=gamepage&amp;utm_campaign=bookbinder" target="_blank" rel="noopener">Wishlist on Steam ↗</a>
+      <a class="btn alt" href="../presskit/">Press kit</a>
+    </div>
+  </div>
+  <div class="frame"><span><video src="../presskit/clips/bookbinder-five-steps.mp4" poster="../presskit/clips/posters/bookbinder-five-steps.jpg" width="1280" height="720" muted loop playsinline autoplay preload="metadata" aria-label="Bookbinder gameplay: gathering, sorting, cleaning, mending and binding a book"></video></span></div>
+</section>
+</div>
+
+<section class="two" id="about">
+  <div class="panel ink">
+    <div class="sec-head"><div><span class="chapter">✦ ABOUT THE GAME</span><h2 class="h2">Old books, a second life</h2></div></div>
+    <div class="desc">
+      <p>Behind a quiet door there's a study where old books have fallen apart. Their pages are everywhere: on the floor, on the desks, on the sofa. Pick them up, put them back together, and give each book a second life.</p>
+      <h3>Gather. Sort. Clean. Mend. Bind.</h3>
+      <ul class="steps">
+        <li><b>Gather</b>loose pages by the handful, wherever you find them.</li>
+        <li><b>Sort</b>them back into order. Fan out the stack and slip each page into its place.</li>
+        <li><b>Clean</b>off the dust and the stains with a brush, an eraser and a sponge.</li>
+        <li><b>Mend</b>the tears with tissue and a little paste.</li>
+        <li><b>Bind</b>it all in the book press. There's steam, there are lamps, and a bell rings when your book is done.</li>
+      </ul>
+      <h3>Real books</h3>
+      <p>Pride and Prejudice, Jane Eyre, Alice's Adventures in Wonderland, Sherlock Holmes, Frankenstein, Kafka, Chekhov, Akutagawa and many more. Bind books in different languages. And if a line catches your eye while you sort, go ahead and read on. Nobody's going to hurry you.</p>
+      <h3>A cover of your own</h3>
+      <p>Pick the cloth, the color and the lettering. Then put the book on your shelf. Room by room, the shelves fill up with books you saved.</p>
+      <h3>Bring your own stories</h3>
+      <p>Got a story you wrote, or a favorite book you'd like to bind? Bring it to the workshop. It comes back as loose pages in the rooms ahead, waiting to be gathered, mended and bound like any other. Your files never leave your computer.</p>
+      <h3>No clock, no fail state</h3>
+      <p>No mistake ends your game. Even if your book isn't perfect, the bell still rings.</p>
+    </div>
+  </div>
+  <div class="panel plate on-paper">
+    <div class="sec-head"><div><span class="chapter">✦ FACT SHEET</span><h2 class="h2">The facts</h2></div></div>
+    <dl class="facts">
+      <dt>Title</dt><dd>Bookbinder</dd>
+      <dt>Developer</dt><dd>shabash (<a href="../">shabash.games</a>)</dd>
+      <dt>Release</dt><dd>Coming soon</dd>
+      <dt>Platform</dt><dd>Windows PC, on <a href="https://store.steampowered.com/app/4945450/?utm_source=shabash.games&amp;utm_medium=gamepage&amp;utm_campaign=bookbinder" target="_blank" rel="noopener">Steam</a></dd>
+      <dt>Genre</dt><dd>Cozy crafting, hobby sim, first person</dd>
+      <dt>Players</dt><dd>Single-player</dd>
+      <dt>Controls</dt><dd>Mouse and keyboard, or a controller</dd>
+      <dt>Languages</dt><dd>English, French, German, Italian, Spanish (Spain), Spanish (Latin America), Portuguese (Brazil), Polish, Russian, Japanese, Korean, Simplified Chinese, Traditional Chinese</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="panel plate on-paper" id="screenshots" aria-labelledby="h-shots">
+  <div class="sec-head"><div><span class="chapter">✦ SCREENSHOTS</span><h2 class="h2" id="h-shots">Inside the workshop</h2></div></div>
+  <div class="grid">
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/01-study.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/01-study.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: the study, before: loose pages on the floor, the desks and the sofa"></span></a>
+      <figcaption><span>The study, before: loose pages on the floor, the desks and the sofa</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/02-cleaning-comic.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/02-cleaning-comic.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: cleaning dust and stains off a page with a brush"></span></a>
+      <figcaption><span>Cleaning dust and stains off a page with a brush</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/03-mending.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/03-mending.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: mending a torn page with tissue and paste"></span></a>
+      <figcaption><span>Mending a torn page with tissue and paste</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/04-sort.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/04-sort.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: fanning out a stack of pages to put them back in order"></span></a>
+      <figcaption><span>Fanning out a stack of pages to put them back in order</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/05-design-your-cover.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/05-design-your-cover.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: designing a cloth cover with your own color and lettering"></span></a>
+      <figcaption><span>Designing a cloth cover with your own color and lettering</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/06-book-presented.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/06-book-presented.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: a finished book coming out of the book press"></span></a>
+      <figcaption><span>A finished book coming out of the book press</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/07-your-own-texts.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/07-your-own-texts.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: reading your own story, bound as a real book"></span></a>
+      <figcaption><span>Reading your own story, bound as a real book</span></figcaption>
+    </figure>
+    <figure class="card">
+      <a class="thumb" href="../presskit/shots/08-shelves.png" target="_blank" rel="noopener"><span><img src="../presskit/shots/thumbs/08-shelves.jpg" width="1280" height="720" loading="lazy" alt="Bookbinder screenshot: shelves filling up with the books you restored"></span></a>
+      <figcaption><span>Shelves filling up with the books you restored</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="two" id="faq">
+  <div class="panel plate on-paper">
+    <div class="sec-head"><div><span class="chapter">✦ QUESTIONS</span><h2 class="h2">FAQ</h2></div></div>
+    <dl class="faq">
+      <div><dt>What is Bookbinder?</dt><dd>Bookbinder is a cozy first-person game about restoring old books, made by the indie studio shabash. You gather a book's loose pages, sort them, clean and mend them, bind them in a book press and design the cover.</dd></div>
+      <div><dt>When does Bookbinder come out?</dt><dd>Bookbinder is coming soon to Steam on Windows PC. Wishlist it on Steam to hear the moment it's out.</dd></div>
+      <div><dt>Is it a relaxing game?</dt><dd>Yes. There's no timer and no fail state. Work at your own pace, and stop to read the books you're restoring.</dd></div>
+      <div><dt>Which books are in the game?</dt><dd>Real classics, including Pride and Prejudice, Jane Eyre, Alice's Adventures in Wonderland, Sherlock Holmes, Frankenstein, and works by Kafka, Chekhov and Akutagawa, in several languages.</dd></div>
+      <div><dt>Can I bind my own stories?</dt><dd>Yes. Bring a story you wrote or a favorite text into the workshop, and it comes back as loose pages to restore and bind like any other book. Your files stay on your computer.</dd></div>
+      <div><dt>Does it support controllers?</dt><dd>Yes. Play with mouse and keyboard or with a controller.</dd></div>
+    </dl>
+  </div>
+  <div class="panel orange">
+    <span class="chapter" style="color:var(--ink)">✦ FOLLOW ALONG</span>
+    <h2 class="h2" style="margin-top:6px">Wishlist &amp; follow</h2>
+    <p class="usage">Wishlisting on Steam is the best way to help a small studio, and Steam will tell you when Bookbinder is out.</p>
+    <div class="ctas" style="margin-top:14px"><a class="btn" href="https://store.steampowered.com/app/4945450/?utm_source=shabash.games&amp;utm_medium=gamepage&amp;utm_campaign=bookbinder" target="_blank" rel="noopener">Wishlist on Steam ↗</a></div>
+    <div class="socials">
+      <a class="btn alt" href="https://www.instagram.com/shabash.games/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn alt" href="https://www.youtube.com/channel/UCPC5xGQ19dGPcmgRP_GGVHw" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn alt" href="https://www.tiktok.com/@by.raenanear" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn alt" href="https://x.com/shabashgames" target="_blank" rel="noopener">X</a>
+      <a class="btn alt" href="https://bsky.app/profile/shabash.games" target="_blank" rel="noopener">Bluesky</a>
+      <a class="btn alt" href="https://www.threads.com/@shabash.games" target="_blank" rel="noopener">Threads</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="narr q2" style="--r:-1deg"><span><span>To be continued.</span></span></div>
+  <div class="foot-line"><span>© 2026 shabash.games</span><span aria-hidden="true">✦</span><a href="../">back to the studio</a><span aria-hidden="true">✦</span><a href="../presskit/">Press kit</a><span aria-hidden="true">✦</span><a href="../privacy.html">Privacy</a></div>
+</footer>
+</div>
+<script>
+// The clip only plays for visitors who don't ask for reduced motion
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+</script>
+</body>
+</html>

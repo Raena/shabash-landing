@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>shabash — We craft games</title>
-<meta name="description" content="shabash is a small indie studio. We craft cozy, slightly weird games. Wishlist Bookbinder on Steam.">
+<title>shabash — We craft games. Bookbinder, a cozy game about restoring old books</title>
+<meta name="description" content="shabash is a small indie game studio. Our first game, Bookbinder, is a cozy game about restoring old books: gather the pages, clean, mend and bind them by hand. Wishlist it on Steam.">
 <link rel="canonical" href="https://shabash.games/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shabash.games/">
@@ -14,7 +14,29 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@shabashgames">
 <meta name="theme-color" content="#15131c">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://shabash.games/#org",
+ "name": "shabash",
+ "alternateName": "shabash.games",
+ "url": "https://shabash.games/",
+ "description": "A small indie game studio making cozy, slightly weird games. Our first game is Bookbinder, a cozy game about restoring old books.",
+ "email": "hello@shabash.games",
+ "sameAs": [
+  "https://store.steampowered.com/developer/shabashgames",
+  "https://www.instagram.com/shabash.games/",
+  "https://www.threads.com/@shabash.games",
+  "https://bsky.app/profile/shabash.games",
+  "https://x.com/shabashgames",
+  "https://www.youtube.com/channel/UCPC5xGQ19dGPcmgRP_GGVHw",
+  "https://www.tiktok.com/@by.raenanear"
+ ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315131c'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23ff8a3d'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='40' text-anchor='middle' fill='%2315131c'%3Es%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/DelaGothicOne-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -228,7 +250,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,6.2vw,104px);
 <header class="site-header">
   <a href="#top" class="brand" aria-label="shabash home"><span class="brand-mark" title="cauldron mark goes here"></span><span class="brand-word" aria-hidden="true">shabash</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a><a href="presskit/">Press kit</a><a class="nav-steam" data-link="steamDev" target="_blank" rel="noopener">Steam ↗</a>
+    <a href="#games">Games</a><a href="bookbinder/">Bookbinder</a><a href="#about">About</a><a href="#contact">Contact</a><a href="presskit/">Press kit</a><a class="nav-steam" data-link="steamDev" target="_blank" rel="noopener">Steam ↗</a>
   </nav>
 </header>
 
@@ -287,7 +309,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,6.2vw,104px);
     <div class="panel-body">
       <span class="chapter">✦ CH. 02</span>
       <h2 class="sec-h2 misreg">Who's stirring <span class="pk" style="text-shadow:none">the pot</span></h2>
-      <p class="about-text">We're a small indie studio. We craft the games we'd want to play ourselves: <i>cozy</i>, <i>a little weird</i>, and <i>made with care</i>.</p>
+      <p class="about-text">We're a small indie studio. We craft the games we'd want to play ourselves: <i>cozy</i>, <i>a little weird</i>, and <i>made with care</i>. Our first game is <a href="bookbinder/">Bookbinder</a>, a cozy game about restoring old books.</p>
     </div>
     <span class="folio" aria-hidden="true">p. 3</span>
   </div>
@@ -336,8 +358,11 @@ const GAMES = [
 const SOCIALS = [
   { name:'Instagram', url:'https://instagram.com/shabash.games' },
   { name:'Threads',   url:'https://threads.com/@shabash.games' },
+  { name:'YouTube',   url:'https://www.youtube.com/channel/UCPC5xGQ19dGPcmgRP_GGVHw' },
+  { name:'TikTok',    url:'https://www.tiktok.com/@by.raenanear' },
+  { name:'X',         url:'https://x.com/shabashgames' },
+  { name:'Bluesky',   url:'https://bsky.app/profile/shabash.games' },
   { name:'Steam',     url:LINKS.steamDev }
-  // ready to add: X, Bluesky, TikTok, YouTube, each as { name, url }
 ];
 // Stars: x/y in % of panel, joined in order as a constellation; keep:true survives below 480px
 const SPARKS = {
@@ -384,7 +409,7 @@ const SPARKS = {
     <article class="slide" aria-label="${esc(g.title)}">
       <div class="slide-inner">
         <div class="art-shadow"><a class="art-link" href="${esc(href(g.url))}" ${ext} aria-label="${esc(label(g))}"><span class="art">
-          ${g.image ? `<img src="${esc(g.image)}" alt="" loading="${k ? 'lazy' : 'eager'}">` : ''}
+          ${g.image ? `<img src="${esc(g.image)}" alt="${esc(g.title + ': ' + g.tagline)}" loading="${k ? 'lazy' : 'eager'}">` : ''}
           ${g.video && !reduce ? `<video src="${esc(g.video)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
           ${g.mystery ? '<span class="art-mystery"><span>???</span></span>' : ''}
           ${g.image ? '' : `<span class="art-cap">${esc(g.art)}</span>`}
